@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <style>
+    body {
+      width: 280px;
+      margin: 0;
+      padding: 12px;
+      background: #18181e;
+      color: #e4e4ee;
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      font-size: 13px;
+    }
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+    .title {
+      font-weight: 600;
+      font-size: 14px;
+    }
+    .badge {
+      font-size: 11px;
+      padding: 2px 7px;
+      border-radius: 99px;
+      background: #282834;
+      color: #9ca3af;
+    }
+    .badge.ok {
+      background: rgba(34, 197, 94, 0.18);
+      color: #4ade80;
+    }
+    .badge.err {
+      background: rgba(239, 68, 68, 0.18);
+      color: #f87171;
+    }
+    .field {
+      margin-bottom: 9px;
+    }
+    label {
+      display: block;
+      font-size: 11px;
+      color: #9ca3af;
+      margin-bottom: 4px;
+    }
+    select {
+      width: 100%;
+      padding: 6px 8px;
+      border-radius: 6px;
+      border: 1px solid #333342;
+      background: #22222c;
+      color: #ffffff;
+      font-size: 12px;
+    }
+    button {
+      width: 100%;
+      padding: 8px 10px;
+      border: none;
+      border-radius: 7px;
+      background: #3b82f6;
+      color: #ffffff;
+      font-weight: 600;
+      font-size: 13px;
+      cursor: pointer;
+      margin-top: 4px;
+    }
+    button:hover {
+      background: #2563eb;
+    }
+    button:disabled {
+      background: #374151;
+      cursor: not-allowed;
+    }
+    .tab-preview {
+      background: #20202a;
+      border: 1px solid #2e2e3b;
+      border-radius: 6px;
+      padding: 7px 8px;
+      margin-bottom: 10px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      font-size: 12px;
+      color: #cbd5e1;
+    }
+    .msg {
+      margin-top: 8px;
+      font-size: 12px;
+      text-align: center;
+      min-height: 16px;
+    }
+    .hint {
+      margin-top: 6px;
+      font-size: 11px;
+      color: #6b7280;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <span class="title">📌 PinDock Bridge</span>
+    <span id="statusBadge" class="badge">Checking...</span>
+  </div>
+
+  <div id="tabPreview" class="tab-preview">Loading tab...</div>
+
+  <div class="field">
+    <label>Browser</label>
+    <div id="browserLabel" style="font-size:12px; color:#93c5fd;">Detecting...</div>
+  </div>
+
+  <div class="field">
+    <label for="dockSelect">Target PinDock Window</label>
+    <select id="dockSelect">
+      <option value="">Active / First Dock</option>
+    </select>
+  </div>
+
+  <div class="field">
+    <label for="matchMode">Tab Matching</label>
+    <select id="matchMode">
+      <option value="smart">Smart URL Match (Recommended)</option>
+      <option value="domain">Same Domain / Web App (Gmail, Docs, etc.)</option>
+      <option value="exact">Exact URL Only</option>
+    </select>
+  </div>
+
+  <button id="pinBtn">📌 Pin Current Tab</button>
+  <div id="msg" class="msg"></div>
+  <div class="hint">Shortcut: Alt+Shift+P</div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
